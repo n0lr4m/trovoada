@@ -4,6 +4,7 @@ package tui
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
@@ -78,8 +79,10 @@ func (m Model) View() string {
 	case m.err != nil:
 		return "\n  " + bad.Render("Error: "+m.err.Error()) + "\n\n  " + help + "\n"
 	}
-	return fmt.Sprintf("\n  %s\n  %s\n  max %.1f°C · min %.1f°C\n\n  %s\n",
+	today := m.report.Days[0]
+	week := strings.ReplaceAll(weather.FormatWeek(m.report), "\n", "\n  ")
+	return fmt.Sprintf("\n  %s\n  %s\n  max %.1f°C · min %.1f°C\n\n  %s\n\n  %s\n",
 		title.Render("trovoada · "+m.place),
 		temp.Render(fmt.Sprintf("%.1f°C", m.report.Current)),
-		m.report.Max, m.report.Min, help)
+		today.Max, today.Min, week, help)
 }

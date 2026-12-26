@@ -75,5 +75,7 @@ func lookup(ctx context.Context, city string, loc location.Client, wx weather.Cl
 }
 
 func format(place string, r weather.Report) string {
-	return fmt.Sprintf("%s  %.1f°C  (max %.1f° / min %.1f°)", place, r.Current, r.Max, r.Min)
+	today := r.Days[0]
+	return fmt.Sprintf("%s  %.1f°C  (max %.1f° / min %.1f°)\n\n%s",
+		place, r.Current, today.Max, today.Min, weather.FormatWeek(r))
 }

@@ -5,14 +5,20 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
 
 	"trovoada/internal/weather"
 )
 
+var sample = weather.Report{Current: 20, Days: []weather.Day{
+	{Date: time.Date(2026, 12, 25, 0, 0, 0, 0, time.UTC), Max: 25, Min: 15, Code: 0},
+	{Date: time.Date(2026, 12, 26, 0, 0, 0, 0, time.UTC), Max: 27, Min: 16, Code: 63},
+}}
+
 func ok(context.Context) (string, weather.Report, error) {
-	return "Lisbon, Portugal", weather.Report{Current: 20, Max: 25, Min: 15}, nil
+	return "Lisbon, Portugal", sample, nil
 }
 
 func TestLoadedView(t *testing.T) {
@@ -22,7 +28,7 @@ func TestLoadedView(t *testing.T) {
 	}
 	next, _ := m.Update(m.Init()())
 	v := next.(Model).View()
-	for _, want := range []string{"Lisbon, Portugal", "20.0°C", "max 25.0°C", "min 15.0°C"} {
+	for _, want := range []string{"Lisbon, Portugal", "20.0°C", "max 25.0°C", "min 15.0°C", "Today", "Sat 26", "Rain"} {
 		if !strings.Contains(v, want) {
 			t.Errorf("view missing %q:\n%s", want, v)
 		}
